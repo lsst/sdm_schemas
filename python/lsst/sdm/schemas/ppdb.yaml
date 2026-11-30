@@ -684,6 +684,12 @@ tables:
         normalized_rms:
         earth_moid:
         fitting_datetime:
+  constraints:
+  - name: uniq_designation
+    description: Unique constraint on designation for inbound foreign keys
+    '@type': Unique
+    columns:
+    - '#mpc_orbits.designation'
 - name: current_identifications
   description: All single-designations, and all identifications between
     designations. Always uses primary provisional designation (even for
