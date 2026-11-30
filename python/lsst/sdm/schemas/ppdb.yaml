@@ -223,6 +223,14 @@ tables:
         templateInstrument:
         templateVersion:
         mixedInstruments:
+  constraints:
+  - name: fk_DiaSource_DiaObject
+    description: Link a DiaSource to its DiaObject parent
+    '@type': ForeignKey
+    columns:
+    - '#DiaSource.diaObjectId'
+    referencedColumns:
+    - '#DiaObject.diaObjectId'
 - name: DiaForcedSource
   description: >
     Forced-photometry source measurement on an individual difference
@@ -245,6 +253,14 @@ tables:
         band:
         timeProcessedMjdTai:
         timeWithdrawnMjdTai:
+  constraints:
+  - name: fk_DiaForcedSource_DiaObject
+    description: Link a DiaForcedSource to its DiaObject parent
+    '@type': ForeignKey
+    columns:
+    - '#DiaForcedSource.diaObjectId'
+    referencedColumns:
+    - '#DiaObject.diaObjectId'
 - name: SSObservation
   description: 'Solar System source measurements: one row per Rubin observation submitted to and accepted by the MPC (obs_sbn), with the measurement it was submitted from (a DiaSource or a Source, see measuredOn) and its ephemeris from mpc_orbits. Built from the record of submitted measurements, independent of the PPDB DiaSource table (RFC-1188).'
   tap:table_index: 120
@@ -435,6 +451,28 @@ tables:
         topo_vy:
         topo_vz:
         topo_vtot:
+  constraints:
+  - name: fk_SSObservation_SSObject
+    description: Link an SSObservation to its SSObject parent
+    '@type': ForeignKey
+    columns:
+    - '#SSObservation.ssObjectId'
+    referencedColumns:
+    - '#SSObject.ssObjectId'
+  - name: fk_SSObservation_DiaSource
+    description: Link an SSObservation to its original DiaSource
+    '@type': ForeignKey
+    columns:
+    - '#SSObservation.diaSourceId'
+    referencedColumns:
+    - '#DiaSource.diaSourceId'
+  - name: fk_SSObservation_mpc_orbits
+    description: Link an SSObservation to its mpc_orbits parent
+    '@type': ForeignKey
+    columns:
+    - '#SSObservation.designation'
+    referencedColumns:
+    - '#mpc_orbits.designation'
 - name: NearbySSO
   description: For each DiaSource, the nearest known Solar System object predicted (from mpc_orbits) within its
     matching radius (5 arcsec; 15 arcsec for comets and interstellar objects) with an uncertainty small enough for
@@ -466,6 +504,28 @@ tables:
         ephRateDec:
         ephAntiSunPA:
         ephAntiMotionPA:
+  constraints:
+  - name: fk_NearbySSO_DiaSource
+    description: Link a NearbySSO association to its original DiaSource
+    '@type': ForeignKey
+    columns:
+    - '#NearbySSO.diaSourceId'
+    referencedColumns:
+    - '#DiaSource.diaSourceId'
+  - name: fk_NearbySSO_SSObject
+    description: Link a NearbySSO association to its SSObject record
+    '@type': ForeignKey
+    columns:
+    - '#NearbySSO.ssObjectId'
+    referencedColumns:
+    - '#SSObject.ssObjectId'
+  - name: fk_NearbySSO_mpc_orbits
+    description: Link a NearbySSO association to its mpc_orbits record
+    '@type': ForeignKey
+    columns:
+    - '#NearbySSO.designation'
+    referencedColumns:
+    - '#mpc_orbits.designation'
 - name: SSObject
   description: LSST-computed per-object quantities.
   tap:table_index: 110
@@ -553,6 +613,14 @@ tables:
         y_phaseAngleMin:
         y_phaseAngleMax:
         y_slope_fit_failed:
+  constraints:
+  - name: fk_SSObject_mpc_orbits
+    description: Link an SSObject to its mpc_orbits record
+    '@type': ForeignKey
+    columns:
+    - '#SSObject.designation'
+    referencedColumns:
+    - '#mpc_orbits.designation'
 - name: mpc_orbits
   description: Table of orbital elements and related information of known
     (sun-orbiting and unbound) Solar System objects. Replicated from the Minor
@@ -640,6 +708,14 @@ tables:
         numbered:
         created_at:
         updated_at:
+  constraints:
+  - name: fk_current_mpc_orbits
+    description: Link current_identifications to mpc_orbits
+    '@type': ForeignKey
+    columns:
+    - '#current_identifications.unpacked_primary_provisional_designation'
+    referencedColumns:
+    - '#mpc_orbits.designation'
 - name: numbered_identifications
   description: The numbered identification table contains all the numbered
     objects (minor planets, comets and natural satellites) with their primary
@@ -664,4 +740,11 @@ tables:
         naming_credit:
         created_at:
         updated_at:
-
+  constraints:
+  - name: fk_numbered_mpc_orbits
+    description: Link numbered_identifications to mpc_orbits
+    '@type': ForeignKey
+    columns:
+    - '#numbered_identifications.unpacked_primary_provisional_designation'
+    referencedColumns:
+    - '#mpc_orbits.designation'
