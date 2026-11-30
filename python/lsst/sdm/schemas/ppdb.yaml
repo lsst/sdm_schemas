@@ -21,46 +21,93 @@ tables:
     apdb:
       DiaObject:
         diaObjectId:
-        validityStartMjdTai:
+          overrides:
+            tap:principal: 1
         ra:
+          overrides:
+            tap:principal: 1
         raErr:
         dec:
+          overrides:
+            tap:principal: 1
         decErr:
         ra_dec_Cov:
+        nDiaSources:
+          overrides:
+            tap:principal: 1
+        validityStartMjdTai:
+          overrides:
+            tap:principal: 1
         u_psfFluxMean:
+          overrides:
+            tap:principal: 1
         u_psfFluxMeanErr:
+          overrides:
+            tap:principal: 1
         u_psfFluxSigma:
         u_psfFluxNdata:
+          overrides:
+            tap:principal: 1
         u_fpFluxMean:
         u_fpFluxMeanErr:
         g_psfFluxMean:
+          overrides:
+            tap:principal: 1
         g_psfFluxMeanErr:
+          overrides:
+            tap:principal: 1
         g_psfFluxSigma:
         g_psfFluxNdata:
+          overrides:
+            tap:principal: 1
         g_fpFluxMean:
         g_fpFluxMeanErr:
         r_psfFluxMean:
+          overrides:
+            tap:principal: 1
         r_psfFluxMeanErr:
+          overrides:
+            tap:principal: 1
         r_psfFluxSigma:
         r_psfFluxNdata:
+          overrides:
+            tap:principal: 1
         r_fpFluxMean:
         r_fpFluxMeanErr:
         i_psfFluxMean:
+          overrides:
+            tap:principal: 1
         i_psfFluxMeanErr:
+          overrides:
+            tap:principal: 1
         i_psfFluxSigma:
         i_psfFluxNdata:
+          overrides:
+            tap:principal: 1
         i_fpFluxMean:
         i_fpFluxMeanErr:
         z_psfFluxMean:
+          overrides:
+            tap:principal: 1
         z_psfFluxMeanErr:
+          overrides:
+            tap:principal: 1
         z_psfFluxSigma:
         z_psfFluxNdata:
+          overrides:
+            tap:principal: 1
         z_fpFluxMean:
         z_fpFluxMeanErr:
         y_psfFluxMean:
+          overrides:
+            tap:principal: 1
         y_psfFluxMeanErr:
+          overrides:
+            tap:principal: 1
         y_psfFluxSigma:
         y_psfFluxNdata:
+          overrides:
+            tap:principal: 1
         y_fpFluxMean:
         y_fpFluxMeanErr:
         u_scienceFluxMean:
@@ -101,7 +148,6 @@ tables:
         y_psfFluxErrMean:
         firstDiaSourceMjdTai:
         lastDiaSourceMjdTai:
-        nDiaSources:
 - name: DiaSource
   description: Difference image sources detected on difference images
   tap:table_index: 50
