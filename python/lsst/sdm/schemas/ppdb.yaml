@@ -14,6 +14,7 @@ tables:
 - name: DiaObject
   description: Astronomical objects detected on one or more difference images,
     containing only the latest version of each record (i.e., with an open validity interval)
+  tap:table_index: 40
   primaryKey:
   - "#DiaObject.diaObjectId"
   - "#DiaObject.validityStartMjdTai"
@@ -104,6 +105,7 @@ tables:
         nDiaSources:
 - name: DiaSource
   description: Difference image sources detected on difference images
+  tap:table_index: 50
   primaryKey: "#DiaSource.diaSourceId"
   columnRefs:
     apdb:
@@ -225,6 +227,7 @@ tables:
   description: >
     Forced-photometry source measurement on an individual difference
     Exposure for all objects in the DiaObject table
+  tap:table_index: 60
   columnRefs:
     apdb:
       DiaForcedSource:
