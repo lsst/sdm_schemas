@@ -14,53 +14,100 @@ tables:
 - name: DiaObject
   description: Astronomical objects detected on one or more difference images,
     containing only the latest version of each record (i.e., with an open validity interval)
+  tap:table_index: 40
   primaryKey:
   - "#DiaObject.diaObjectId"
-  - "#DiaObject.validityStartMjdTai"
   columnRefs:
     apdb:
       DiaObject:
         diaObjectId:
-        validityStartMjdTai:
+          overrides:
+            tap:principal: 1
         ra:
+          overrides:
+            tap:principal: 1
         raErr:
         dec:
+          overrides:
+            tap:principal: 1
         decErr:
         ra_dec_Cov:
+        nDiaSources:
+          overrides:
+            tap:principal: 1
+        validityStartMjdTai:
+          overrides:
+            tap:principal: 1
         u_psfFluxMean:
+          overrides:
+            tap:principal: 1
         u_psfFluxMeanErr:
+          overrides:
+            tap:principal: 1
         u_psfFluxSigma:
         u_psfFluxNdata:
+          overrides:
+            tap:principal: 1
         u_fpFluxMean:
         u_fpFluxMeanErr:
         g_psfFluxMean:
+          overrides:
+            tap:principal: 1
         g_psfFluxMeanErr:
+          overrides:
+            tap:principal: 1
         g_psfFluxSigma:
         g_psfFluxNdata:
+          overrides:
+            tap:principal: 1
         g_fpFluxMean:
         g_fpFluxMeanErr:
         r_psfFluxMean:
+          overrides:
+            tap:principal: 1
         r_psfFluxMeanErr:
+          overrides:
+            tap:principal: 1
         r_psfFluxSigma:
         r_psfFluxNdata:
+          overrides:
+            tap:principal: 1
         r_fpFluxMean:
         r_fpFluxMeanErr:
         i_psfFluxMean:
+          overrides:
+            tap:principal: 1
         i_psfFluxMeanErr:
+          overrides:
+            tap:principal: 1
         i_psfFluxSigma:
         i_psfFluxNdata:
+          overrides:
+            tap:principal: 1
         i_fpFluxMean:
         i_fpFluxMeanErr:
         z_psfFluxMean:
+          overrides:
+            tap:principal: 1
         z_psfFluxMeanErr:
+          overrides:
+            tap:principal: 1
         z_psfFluxSigma:
         z_psfFluxNdata:
+          overrides:
+            tap:principal: 1
         z_fpFluxMean:
         z_fpFluxMeanErr:
         y_psfFluxMean:
+          overrides:
+            tap:principal: 1
         y_psfFluxMeanErr:
+          overrides:
+            tap:principal: 1
         y_psfFluxSigma:
         y_psfFluxNdata:
+          overrides:
+            tap:principal: 1
         y_fpFluxMean:
         y_fpFluxMeanErr:
         u_scienceFluxMean:
@@ -101,9 +148,9 @@ tables:
         y_psfFluxErrMean:
         firstDiaSourceMjdTai:
         lastDiaSourceMjdTai:
-        nDiaSources:
 - name: DiaSource
   description: Difference image sources detected on difference images
+  tap:table_index: 50
   primaryKey: "#DiaSource.diaSourceId"
   columnRefs:
     apdb:
@@ -221,10 +268,19 @@ tables:
         templateInstrument:
         templateVersion:
         mixedInstruments:
+  constraints:
+  - name: fk_DiaSource_DiaObject
+    description: Link a DiaSource to its DiaObject parent
+    '@type': ForeignKey
+    columns:
+    - '#DiaSource.diaObjectId'
+    referencedColumns:
+    - '#DiaObject.diaObjectId'
 - name: DiaForcedSource
   description: >
     Forced-photometry source measurement on an individual difference
     Exposure for all objects in the DiaObject table
+  tap:table_index: 60
   columnRefs:
     apdb:
       DiaForcedSource:
@@ -242,6 +298,14 @@ tables:
         band:
         timeProcessedMjdTai:
         timeWithdrawnMjdTai:
+  constraints:
+  - name: fk_DiaForcedSource_DiaObject
+    description: Link a DiaForcedSource to its DiaObject parent
+    '@type': ForeignKey
+    columns:
+    - '#DiaForcedSource.diaObjectId'
+    referencedColumns:
+    - '#DiaObject.diaObjectId'
 - name: SSObservation
   description: 'Solar System source measurements: one row per Rubin observation submitted to and accepted by the MPC (obs_sbn), with the measurement it was submitted from (a DiaSource or a Source, see measuredOn) and its ephemeris from mpc_orbits. Built from the record of submitted measurements, independent of the PPDB DiaSource table (RFC-1188).'
   tap:table_index: 120
@@ -432,6 +496,28 @@ tables:
         topo_vy:
         topo_vz:
         topo_vtot:
+  constraints:
+  - name: fk_SSObservation_SSObject
+    description: Link an SSObservation to its SSObject parent
+    '@type': ForeignKey
+    columns:
+    - '#SSObservation.ssObjectId'
+    referencedColumns:
+    - '#SSObject.ssObjectId'
+  - name: fk_SSObservation_DiaSource
+    description: Link an SSObservation to its original DiaSource
+    '@type': ForeignKey
+    columns:
+    - '#SSObservation.diaSourceId'
+    referencedColumns:
+    - '#DiaSource.diaSourceId'
+  - name: fk_SSObservation_mpc_orbits
+    description: Link an SSObservation to its mpc_orbits parent
+    '@type': ForeignKey
+    columns:
+    - '#SSObservation.designation'
+    referencedColumns:
+    - '#mpc_orbits.designation'
 - name: NearbySSO
   description: For each DiaSource, the nearest known Solar System object predicted (from mpc_orbits) within its
     matching radius (5 arcsec; 15 arcsec for comets and interstellar objects) with an uncertainty small enough for
@@ -463,6 +549,28 @@ tables:
         ephRateDec:
         ephAntiSunPA:
         ephAntiMotionPA:
+  constraints:
+  - name: fk_NearbySSO_DiaSource
+    description: Link a NearbySSO association to its original DiaSource
+    '@type': ForeignKey
+    columns:
+    - '#NearbySSO.diaSourceId'
+    referencedColumns:
+    - '#DiaSource.diaSourceId'
+  - name: fk_NearbySSO_SSObject
+    description: Link a NearbySSO association to its SSObject record
+    '@type': ForeignKey
+    columns:
+    - '#NearbySSO.ssObjectId'
+    referencedColumns:
+    - '#SSObject.ssObjectId'
+  - name: fk_NearbySSO_mpc_orbits
+    description: Link a NearbySSO association to its mpc_orbits record
+    '@type': ForeignKey
+    columns:
+    - '#NearbySSO.designation'
+    referencedColumns:
+    - '#mpc_orbits.designation'
 - name: SSObject
   description: LSST-computed per-object quantities.
   tap:table_index: 110
@@ -550,6 +658,14 @@ tables:
         y_phaseAngleMin:
         y_phaseAngleMax:
         y_slope_fit_failed:
+  constraints:
+  - name: fk_SSObject_mpc_orbits
+    description: Link an SSObject to its mpc_orbits record
+    '@type': ForeignKey
+    columns:
+    - '#SSObject.designation'
+    referencedColumns:
+    - '#mpc_orbits.designation'
 - name: mpc_orbits
   description: Table of orbital elements and related information of known
     (sun-orbiting and unbound) Solar System objects. Replicated from the Minor
@@ -614,6 +730,12 @@ tables:
         normalized_rms:
         earth_moid:
         fitting_datetime:
+  constraints:
+  - name: uniq_designation
+    description: Unique constraint on designation for inbound foreign keys
+    '@type': Unique
+    columns:
+    - '#mpc_orbits.designation'
 - name: current_identifications
   description: All single-designations, and all identifications between
     designations. Always uses primary provisional designation (even for
@@ -637,6 +759,14 @@ tables:
         numbered:
         created_at:
         updated_at:
+  constraints:
+  - name: fk_current_mpc_orbits
+    description: Link current_identifications to mpc_orbits
+    '@type': ForeignKey
+    columns:
+    - '#current_identifications.unpacked_primary_provisional_designation'
+    referencedColumns:
+    - '#mpc_orbits.designation'
 - name: numbered_identifications
   description: The numbered identification table contains all the numbered
     objects (minor planets, comets and natural satellites) with their primary
@@ -661,4 +791,11 @@ tables:
         naming_credit:
         created_at:
         updated_at:
-
+  constraints:
+  - name: fk_numbered_mpc_orbits
+    description: Link numbered_identifications to mpc_orbits
+    '@type': ForeignKey
+    columns:
+    - '#numbered_identifications.unpacked_primary_provisional_designation'
+    referencedColumns:
+    - '#mpc_orbits.designation'
