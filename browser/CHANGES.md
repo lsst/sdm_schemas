@@ -18,6 +18,20 @@ Changes in [SDM Schemas](https://github.com/lsst/sdm_schemas) are generally orga
 **Miscellaneous** - Catch-all category for changes which are not related to particular schemas, typically involving changes to GitHub workflows, project scripts, etc.
 
 
+v30.0.13 (2026-12-07)
+=====================
+
+Data Releases
+-------------
+
+- Changed `mpc_orbits` table `epoch_mjd` description in `drp_base.yaml` to note time is in TT, not TAI. ([DM-56259](https://rubinobs.atlassian.net/browse/DM-56259))
+- Corrected units and descriptions for `a1`, `a2`, `a3`, `a1_unc`, `a2_unc`, and `a3_unc` in `mpc_orbits` table in `drp_base.yaml`. ([DM-56537](https://rubinobs.atlassian.net/browse/DM-56537))
+- MultiProFit documentation changes:
+  - Added notes that MultiProFit Sersic/exponential models are Gaussian mixtures.
+  - Removed references to MultiProFit PSF size being shrunk for galaxy model fits except for DP1, where it was true.
+  - Added notes that MultiProFit sizes are too small by a factor of 2ln(2). ([DM-56612](https://rubinobs.atlassian.net/browse/DM-56612))
+
+
 v30.0.11 (2026-08-13)
 =====================
 
