@@ -6054,8 +6054,8 @@ tables:
     ivoa:ucd: pos.eq.dec
     ivoa:unit: deg
   - name: trailFlux
-    description: Flux for a trailed source model. Note this actually measures the
-      flux difference between the template and the visit image.
+    description: Flux of a trailed source model on the difference image.
+      Falls back to the aperture flux if the model flux can't be computed.
     datatype: float
     ivoa:unit: nJy
   - name: trailFluxErr
@@ -7569,29 +7569,29 @@ tables:
     ivoa:ucd: pos.distance;src.orbital
     ivoa:unit: AU
   - name: a1
-    description: A1 non-grav components [m^2/ton]
+    description: A1 non-grav components [10^(-10)*au/day^2]
     datatype: double
-    ivoa:unit: m2.t-1
+    ivoa:unit: 1e-10.au.d**-2
   - name: a1_unc
-    description: Uncertainty on A1 non-grav components [m^2/ton]
+    description: Uncertainty on A1 non-grav components [10^(-10)*au/day^2]
     datatype: double
-    ivoa:unit: m2.t-1
+    ivoa:unit: 1e-10.au.d**-2
   - name: a2
-    description: A2 non-grav components [m^2/ton]
+    description: A2 non-grav components [10^(-10)*au/day^2]
     datatype: double
-    ivoa:unit: m2.t-1
+    ivoa:unit: 1e-10.au.d**-2
   - name: a2_unc
-    description: Uncertainty on A2 non-grav components [m^2/ton]
+    description: Uncertainty on A2 non-grav components [10^(-10)*au/day^2]
     datatype: double
-    ivoa:unit: m2.t-1
+    ivoa:unit: 1e-10.au.d**-2
   - name: a3
-    description: A3 non-grav components [m^2/ton]
+    description: A3 non-grav components [10^(-10)*au/day^2]
     datatype: double
-    ivoa:unit: m2.t-1
+    ivoa:unit: 1e-10.au.d**-2
   - name: a3_unc
-    description: Uncertainty on A3 non-grav components [m^2/ton]
+    description: Uncertainty on A3 non-grav components [10^(-10)*au/day^2]
     datatype: double
-    ivoa:unit: m2.t-1
+    ivoa:unit: 1e-10.au.d**-2
   - name: a_unc
     description: Uncertainty on Semi Major Axis [au]
     datatype: double
@@ -7650,7 +7650,7 @@ tables:
     ivoa:ucd: pos.distance;src.orbital
     ivoa:unit: AU
   - name: epoch_mjd
-    description: Epoch of the Orbfit-Solution in MJD
+    description: Epoch of the Orbfit-Solution in MJD (TT, not TAI)
     datatype: double
     ivoa:ucd: time.epoch;src.orbital
     ivoa:unit: d
