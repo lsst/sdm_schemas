@@ -832,10 +832,10 @@ tables:
     ivoa:unit: deg
     ivoa:ucd: pos.eq.ra
   - name: trailRaErr
-    description: Uncertainty of trailRa (of RA*cos(Dec)), arcsec. DiaSource trailRaErr (prompt and PPDB tables
+    description: Uncertainty of trailRa (of RA*cos(Dec)), deg. DiaSource trailRaErr (prompt and PPDB tables
       only); no Source equivalent.
     datatype: float
-    ivoa:unit: arcsec
+    ivoa:unit: deg
     ivoa:ucd: stat.error;pos.eq.ra
   - name: trailDec
     description: Declination of the trailed-model centroid, degrees. DiaSource trailDec; no Source equivalent.
@@ -843,10 +843,10 @@ tables:
     ivoa:unit: deg
     ivoa:ucd: pos.eq.dec
   - name: trailDecErr
-    description: Uncertainty of trailDec, arcsec. DiaSource trailDecErr (prompt and PPDB tables only); no Source
+    description: Uncertainty of trailDec, deg. DiaSource trailDecErr (prompt and PPDB tables only); no Source
       equivalent.
     datatype: float
-    ivoa:unit: arcsec
+    ivoa:unit: deg
     ivoa:ucd: stat.error;pos.eq.dec
   - name: trailLength
     description: Maximum-likelihood trail length, arcsec. DiaSource trailLength; no Source equivalent.
@@ -877,7 +877,8 @@ tables:
       no Source equivalent.
     datatype: int
   - name: trailAlgorithm
-    description: Trail-fit algorithm key, 1=SDSSShape, 2=HSMShape (DiaSource trailAlgorithm, new in ApdbSchema 10.0.0).
+    description: Trail-fit algorithm key, 1=SDSSShape, 2=HSMShape, 3=trailed source model fit (DiaSource
+      trailAlgorithm, new in ApdbSchema 10.0.0).
       Filled on dia_source_prompt_20260708 (Prompt Processing from 20260708); NULL on every other table.
     datatype: int
   - name: trail_flag_edge

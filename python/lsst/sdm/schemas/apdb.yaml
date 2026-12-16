@@ -517,6 +517,7 @@ tables:
     nullable: false
     description: Right ascension of the diaSource centroid. For sources with both
       positive and negative peaks this is the midpoint of the two lobes of the dipole fit.
+      For sources with an accepted trail fit this is the trail centroid.
     fits:tunit: deg
     ivoa:ucd: pos.eq.ra
   - name: raErr
@@ -529,6 +530,7 @@ tables:
     nullable: false
     description: Declination of the diaSource centroid. For sources with both
       positive and negative peaks this is the midpoint of the two lobes of the dipole fit.
+      For sources with an accepted trail fit this is the trail centroid.
     fits:tunit: deg
     ivoa:ucd: pos.eq.dec
   - name: decErr
@@ -546,6 +548,7 @@ tables:
     nullable: false
     description: x position of the centroid on the difference image. For sources with both
       positive and negative peaks this is the midpoint of the two lobes of the dipole fit.
+      For sources with an accepted trail fit this is the trail centroid.
     fits:tunit: pixel
     ivoa:ucd: pos.cartesian.x
   - name: xErr
@@ -558,6 +561,7 @@ tables:
     nullable: false
     description: y position of the centroid on the difference image. For sources with both
       positive and negative peaks this is the midpoint of the two lobes of the dipole fit.
+      For sources with an accepted trail fit this is the trail centroid.
     fits:tunit: pixel
     ivoa:ucd: pos.cartesian.y
   - name: yErr
@@ -635,19 +639,19 @@ tables:
     fits:tunit:
   - name: trailFlux
     datatype: float
-    description: Flux of a trailed source model on the difference image. If the model
-      flux can't be computed, this is the aperture flux.
+    description: Flux of the trailed source model fit on the difference image, aperture
+      corrected with the Gaussian flux correction.
     fits:tunit: nJy
     ivoa:ucd: phot.flux
   - name: trailFluxErr
     datatype: float
-    description: Uncertainty of trailFlux, propagated from the centroid, trail length and
-      angle uncertainties only. NULL when trailFlux is the aperture flux.
+    description: Uncertainty of trailFlux, from the fit covariance, scaled by the aperture
+      correction.
     fits:tunit: nJy
     ivoa:ucd: stat.error;phot.flux
   - name: trailRa
     datatype: double
-    description: Right ascension coordinate of the trailed source model centroid.
+    description: Right ascension of the trailed source model centroid.
     fits:tunit: deg
     ivoa:ucd: pos.eq.ra
   - name: trailRaErr
@@ -657,7 +661,7 @@ tables:
     ivoa:ucd: stat.error;pos.eq.ra
   - name: trailDec
     datatype: double
-    description: Declination coordinate of the trailed source model centroid.
+    description: Declination of the trailed source model centroid.
     fits:tunit: deg
     ivoa:ucd: pos.eq.dec
   - name: trailDecErr
@@ -667,7 +671,7 @@ tables:
     ivoa:ucd: stat.error;pos.eq.dec
   - name: trailLength
     datatype: float
-    description: Trail length derived from the adaptive second moments of the source.
+    description: Trail length from the trailed source model fit.
     fits:tunit: arcsec
   - name: trailLengthErr
     datatype: float
@@ -675,8 +679,8 @@ tables:
     fits:tunit: arcsec
   - name: trailAngle
     datatype: float
-    description: Position angle (east of north) of the trail axis, from the adaptive second
-      moments of the source. Defined modulo 180 degrees.
+    description: Position angle (east of north) of the trail axis from the trailed source
+      model fit. Defined modulo 180 degrees.
     fits:tunit: deg
   - name: trailAngleErr
     datatype: float
@@ -693,15 +697,19 @@ tables:
     description: The number of data points (pixels) used to fit the trailed source model.
   - name: trailAlgorithm
     datatype: int
-    description: Shape algorithm used for the trail measurement. 1=SdssShape, 2=HSM,
-      0=no measurement.
+    description: Last algorithm the source was evaluated with for a trail measurement.
+      3=trailed source model fit (Veres et al. 2012); 1 or 2=adaptive second moments from
+      SdssShape or HSM, used to decide whether to fit the trail model, without a fit;
+      0=no trail algorithm ran. Trail values are filled only when trail_flag is false.
+      In earlier processing, 1 and 2 came with trail values derived from the moments.
   - name: trail_flag_edge
     datatype: boolean
     description: Set if either end of the trail lies off the image or on an EDGE pixel.
     fits:tunit:
   - name: trail_flag
     datatype: boolean
-    description: General failure flag of the trailed source measurement.
+    description: Set if the algorithm in trailAlgorithm failed, or the trailed source model
+      fit failed its quality cuts.
     fits:tunit:
   - name: dipoleMeanFlux
     datatype: float
