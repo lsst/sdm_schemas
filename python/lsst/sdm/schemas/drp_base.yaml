@@ -195,8 +195,11 @@ tables:
       Gaussian mixture exponential approximation model fit.
     datatype: float
   - name: exponential_theta
-    description: Position angle of the multiband Gaussian mixture exponential approximation model fit ellipse.
+    description: Angle of the major axis of the multiband Gaussian mixture exponential
+      approximation model fit ellipse, measured from east through north, between -90 and
+      90 degrees. The position angle (east of north) is 90 degrees minus this value.
     datatype: float
+    ivoa:unit: deg
   - name: exponential_unknown_flag
     description: Flag set for failures with an unexpected or unknown cause for the
       multiband Gaussian mixture exponential approximation model.
@@ -375,8 +378,11 @@ tables:
     datatype: float
     ivoa:unit: arcsec
   - name: g_cModel_dev_theta
-    description: Position angle of the de Vaucouleurs fit ellipse. Measured on g-band.
+    description: Angle of the major axis of the de Vaucouleurs fit ellipse, measured
+      from east through north, between -90 and 90 degrees. The position angle (east of
+      north) is 90 degrees minus this value. Measured on g-band.
     datatype: float
+    ivoa:unit: deg
   - name: g_cModel_expFlux
     description: Flux from the exponential fit. Measured on g-band.
     datatype: float
@@ -396,8 +402,11 @@ tables:
     datatype: float
     ivoa:unit: arcsec
   - name: g_cModel_exp_theta
-    description: Position angle of the exponential fit ellipse. Measured on g-band.
+    description: Angle of the major axis of the exponential fit ellipse, measured from
+      east through north, between -90 and 90 degrees. The position angle (east of north)
+      is 90 degrees minus this value. Measured on g-band.
     datatype: float
+    ivoa:unit: deg
   - name: g_cModel_flag
     description: Flag set if the final CModel fit (or any previous fit) failed. Forced
       on g-band.
@@ -1146,8 +1155,11 @@ tables:
     datatype: float
     ivoa:unit: arcsec
   - name: i_cModel_dev_theta
-    description: Position angle of the de Vaucouleurs fit ellipse. Measured on i-band.
+    description: Angle of the major axis of the de Vaucouleurs fit ellipse, measured
+      from east through north, between -90 and 90 degrees. The position angle (east of
+      north) is 90 degrees minus this value. Measured on i-band.
     datatype: float
+    ivoa:unit: deg
   - name: i_cModel_expFlux
     description: Flux from the exponential fit. Measured on i-band.
     datatype: float
@@ -1167,8 +1179,11 @@ tables:
     datatype: float
     ivoa:unit: arcsec
   - name: i_cModel_exp_theta
-    description: Position angle of the exponential fit ellipse. Measured on i-band.
+    description: Angle of the major axis of the exponential fit ellipse, measured from
+      east through north, between -90 and 90 degrees. The position angle (east of north)
+      is 90 degrees minus this value. Measured on i-band.
     datatype: float
+    ivoa:unit: deg
   - name: i_cModel_flag
     description: Flag set if the final CModel fit (or any previous fit) failed. Forced
       on i-band.
@@ -1929,8 +1944,11 @@ tables:
     datatype: float
     ivoa:unit: arcsec
   - name: r_cModel_dev_theta
-    description: Position angle of the de Vaucouleurs fit ellipse. Measured on r-band.
+    description: Angle of the major axis of the de Vaucouleurs fit ellipse, measured
+      from east through north, between -90 and 90 degrees. The position angle (east of
+      north) is 90 degrees minus this value. Measured on r-band.
     datatype: float
+    ivoa:unit: deg
   - name: r_cModel_expFlux
     description: Flux from the exponential fit. Measured on r-band.
     datatype: float
@@ -1950,8 +1968,11 @@ tables:
     datatype: float
     ivoa:unit: arcsec
   - name: r_cModel_exp_theta
-    description: Position angle of the exponential fit ellipse. Measured on r-band.
+    description: Angle of the major axis of the exponential fit ellipse, measured from
+      east through north, between -90 and 90 degrees. The position angle (east of north)
+      is 90 degrees minus this value. Measured on r-band.
     datatype: float
+    ivoa:unit: deg
   - name: r_cModel_flag
     description: Flag set if the final CModel fit (or any previous fit) failed. Forced
       on r-band.
@@ -2638,8 +2659,11 @@ tables:
       Gaussian mixture Sersic approximation model fit.
     datatype: float
   - name: sersic_theta
-    description: Position angle of the multiband Gaussian mixture Sersic approximation model fit ellipse.
+    description: Angle of the major axis of the multiband Gaussian mixture Sersic
+      approximation model fit ellipse, measured from east through north, between -90 and
+      90 degrees. The position angle (east of north) is 90 degrees minus this value.
     datatype: float
+    ivoa:unit: deg
   - name: sersic_unknown_flag
     description: Flag set for failures with an unexpected or unknown cause for the
       multiband Gaussian mixture Sersic approximation model.
@@ -2840,8 +2864,11 @@ tables:
     datatype: float
     ivoa:unit: arcsec
   - name: u_cModel_dev_theta
-    description: Position angle of the de Vaucouleurs fit ellipse. Measured on u-band.
+    description: Angle of the major axis of the de Vaucouleurs fit ellipse, measured
+      from east through north, between -90 and 90 degrees. The position angle (east of
+      north) is 90 degrees minus this value. Measured on u-band.
     datatype: float
+    ivoa:unit: deg
   - name: u_cModel_expFlux
     description: Flux from the exponential fit. Measured on u-band.
     datatype: float
@@ -2861,8 +2888,11 @@ tables:
     datatype: float
     ivoa:unit: arcsec
   - name: u_cModel_exp_theta
-    description: Position angle of the exponential fit ellipse. Measured on u-band.
+    description: Angle of the major axis of the exponential fit ellipse, measured from
+      east through north, between -90 and 90 degrees. The position angle (east of north)
+      is 90 degrees minus this value. Measured on u-band.
     datatype: float
+    ivoa:unit: deg
   - name: u_cModel_flag
     description: Flag set if the final CModel fit (or any previous fit) failed. Forced
       on u-band.
@@ -3607,8 +3637,11 @@ tables:
     datatype: float
     ivoa:unit: arcsec
   - name: y_cModel_dev_theta
-    description: Position angle of the de Vaucouleurs fit ellipse. Measured on y-band.
+    description: Angle of the major axis of the de Vaucouleurs fit ellipse, measured
+      from east through north, between -90 and 90 degrees. The position angle (east of
+      north) is 90 degrees minus this value. Measured on y-band.
     datatype: float
+    ivoa:unit: deg
   - name: y_cModel_expFlux
     description: Flux from the exponential fit. Measured on y-band.
     datatype: float
@@ -3628,8 +3661,11 @@ tables:
     datatype: float
     ivoa:unit: arcsec
   - name: y_cModel_exp_theta
-    description: Position angle of the exponential fit ellipse. Measured on y-band.
+    description: Angle of the major axis of the exponential fit ellipse, measured from
+      east through north, between -90 and 90 degrees. The position angle (east of north)
+      is 90 degrees minus this value. Measured on y-band.
     datatype: float
+    ivoa:unit: deg
   - name: y_cModel_flag
     description: Flag set if the final CModel fit (or any previous fit) failed. Forced
       on y-band.
@@ -4374,8 +4410,11 @@ tables:
     datatype: float
     ivoa:unit: arcsec
   - name: z_cModel_dev_theta
-    description: Position angle of the de Vaucouleurs fit ellipse. Measured on z-band.
+    description: Angle of the major axis of the de Vaucouleurs fit ellipse, measured
+      from east through north, between -90 and 90 degrees. The position angle (east of
+      north) is 90 degrees minus this value. Measured on z-band.
     datatype: float
+    ivoa:unit: deg
   - name: z_cModel_expFlux
     description: Flux from the exponential fit. Measured on z-band.
     datatype: float
@@ -4395,8 +4434,11 @@ tables:
     datatype: float
     ivoa:unit: arcsec
   - name: z_cModel_exp_theta
-    description: Position angle of the exponential fit ellipse. Measured on z-band.
+    description: Angle of the major axis of the exponential fit ellipse, measured from
+      east through north, between -90 and 90 degrees. The position angle (east of north)
+      is 90 degrees minus this value. Measured on z-band.
     datatype: float
+    ivoa:unit: deg
   - name: z_cModel_flag
     description: Flag set if the final CModel fit (or any previous fit) failed. Forced
       on z-band.
