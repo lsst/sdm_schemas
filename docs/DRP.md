@@ -4,6 +4,9 @@ Data Release Production Schemas
 The Data Release Production (DRP) schemas describe the `Object`, `Source`, `CcdVisit`, and `Visit` tables produced by either a regularly-tested "live" pipeline or a historical pipeline used in an important production.
 In the future, all data release tables (`ForcedSource`, `DIASource`, `DIAObject`, etc.) will be included as well.
 When new major data release productions occur, e.g., a new Data Preview or Data Release, one of the live schemas is typically copied into a new file and adjusted to account for any differences specific to that production.
+The schema of a released production must be self-contained, with full column definitions instead of references to [`drp_base.yaml`](../python/lsst/sdm/schemas/drp_base.yaml), because its data are fixed while the live schemas continue to change.
+The command `felis --column-ref-index-increment 10 dump --dereference-resources` writes the full definitions and keeps the column order; the `resources` section must then be removed by hand.
+A unit test checks this for all schemas in [`deployed-schemas.txt`](../python/lsst/sdm/schemas/deployed-schemas.txt).
 
 HSC Schema
 ----------

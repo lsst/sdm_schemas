@@ -21,9 +21,13 @@
 
 import unittest
 import importlib.resources
+from pathlib import Path
+
 import yaml
 
 from felis.datamodel import Schema
+
+SCHEMA_DIR = Path(__file__).parents[1] / "python" / "lsst" / "sdm" / "schemas"
 
 
 class SchemaResourceTestCase(unittest.TestCase):
@@ -37,6 +41,21 @@ class SchemaResourceTestCase(unittest.TestCase):
         raw_data = resource.read_text()
         data = yaml.safe_load(raw_data)
         Schema.model_validate(data)
+
+    def test_deployed_schemas_are_self_contained(self) -> None:
+        """Test that a deployed schema takes nothing from another schema.
+
+        The data of a deployed schema are fixed, so an edit to a schema that
+        is still being developed must not be able to change it.
+        """
+        deployed = (SCHEMA_DIR / "deployed-schemas.txt").read_text().split()
+        self.assertIn("dp2.yaml", deployed)
+        for name in deployed:
+            with self.subTest(schema=name):
+                data = yaml.safe_load((SCHEMA_DIR / name).read_text())
+                self.assertEqual(list(data.get("resources", {})), [])
+                inherited = [t["name"] for t in data["tables"] if "columnRefs" in t]
+                self.assertEqual(inherited, [])
 
 
 if __name__ == "__main__":
