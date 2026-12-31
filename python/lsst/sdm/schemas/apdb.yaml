@@ -320,8 +320,9 @@ tables:
     ivoa:ucd: phot.flux;stat.max
   - name: u_psfFluxMaxSlope
     datatype: float
-    description: Largest amplitude of change of psfFlux between consecutive u-band
-      DiaSources, max(delta_flux/delta_time); positive values are brightening.
+    description: Largest rate of change of psfFlux between consecutive u-band DiaSources,
+      max(delta_flux/delta_time), with its sign. Positive values are brightening. A
+      negative value means that every interval has fading.
     fits:tunit: nJy/d
     ivoa:ucd: arith.rate;phot.flux;stat.max
   - name: u_psfFluxErrMean
@@ -341,8 +342,9 @@ tables:
     ivoa:ucd: phot.flux;stat.max
   - name: g_psfFluxMaxSlope
     datatype: float
-    description: Largest amplitude of change of psfFlux between consecutive g-band
-      DiaSources, max(delta_flux/delta_time); positive values are brightening.
+    description: Largest rate of change of psfFlux between consecutive g-band DiaSources,
+      max(delta_flux/delta_time), with its sign. Positive values are brightening. A
+      negative value means that every interval has fading.
     fits:tunit: nJy/d
     ivoa:ucd: arith.rate;phot.flux;stat.max
   - name: g_psfFluxErrMean
@@ -362,8 +364,9 @@ tables:
     ivoa:ucd: phot.flux;stat.max
   - name: r_psfFluxMaxSlope
     datatype: float
-    description: Largest amplitude of change of psfFlux between consecutive r-band
-      DiaSources, max(delta_flux/delta_time); positive values are brightening.
+    description: Largest rate of change of psfFlux between consecutive r-band DiaSources,
+      max(delta_flux/delta_time), with its sign. Positive values are brightening. A
+      negative value means that every interval has fading.
     fits:tunit: nJy/d
     ivoa:ucd: arith.rate;phot.flux;stat.max
   - name: r_psfFluxErrMean
@@ -383,8 +386,9 @@ tables:
     ivoa:ucd: phot.flux;stat.max
   - name: i_psfFluxMaxSlope
     datatype: float
-    description: Largest amplitude of change of psfFlux between consecutive i-band
-      DiaSources, max(delta_flux/delta_time); positive values are brightening.
+    description: Largest rate of change of psfFlux between consecutive i-band DiaSources,
+      max(delta_flux/delta_time), with its sign. Positive values are brightening. A
+      negative value means that every interval has fading.
     fits:tunit: nJy/d
     ivoa:ucd: arith.rate;phot.flux;stat.max
   - name: i_psfFluxErrMean
@@ -404,8 +408,9 @@ tables:
     ivoa:ucd: phot.flux;stat.max
   - name: z_psfFluxMaxSlope
     datatype: float
-    description: Largest amplitude of change of psfFlux between consecutive z-band
-      DiaSources, max(delta_flux/delta_time); positive values are brightening.
+    description: Largest rate of change of psfFlux between consecutive z-band DiaSources,
+      max(delta_flux/delta_time), with its sign. Positive values are brightening. A
+      negative value means that every interval has fading.
     fits:tunit: nJy/d
     ivoa:ucd: arith.rate;phot.flux;stat.max
   - name: z_psfFluxErrMean
@@ -425,8 +430,9 @@ tables:
     ivoa:ucd: phot.flux;stat.max
   - name: y_psfFluxMaxSlope
     datatype: float
-    description: Largest amplitude of change of psfFlux between consecutive y-band
-      DiaSources, max(delta_flux/delta_time); positive values are brightening.
+    description: Largest rate of change of psfFlux between consecutive y-band DiaSources,
+      max(delta_flux/delta_time), with its sign. Positive values are brightening. A
+      negative value means that every interval has fading.
     fits:tunit: nJy/d
     ivoa:ucd: arith.rate;phot.flux;stat.max
   - name: y_psfFluxErrMean
@@ -758,8 +764,8 @@ tables:
       in the difference, visit and template images. 0 for sources without a dipole fit.
   - name: scienceFlux
     datatype: float
-    description: Forced PSF flux on the visit image at the diaSource centroid. Unlike
-      psfFlux, it is not aperture corrected.
+    description: Forced PSF flux on the visit image at the diaSource centroid. Like
+      psfFlux, it is aperture corrected.
     fits:tunit: nJy
     ivoa:ucd: phot.flux
   - name: scienceFluxErr

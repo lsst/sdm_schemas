@@ -151,39 +151,33 @@ tables:
     ivoa:ucd: stat.covariance;pos.eq.ra;pos.eq.dec
     ivoa:unit: deg**2
   - name: exponential_reff_major
-    description: Effective radius (major axis) from the multiband Gaussian mixture exponential approximation model fit.
-      prior to convolution with the PSF model. Due to a bug, this value is too small by a factor of 2ln(2) and must be
-      multiplied by that factor to get the correct value.
+    description: Effective radius (major axis) from the multiband Gaussian mixture
+      exponential approximation model fit, prior to convolution with the PSF model.
     datatype: float
     ivoa:unit: arcsec
   - name: exponential_reff_minor
-    description: Effective radius (minor axis) from the multiband Gaussian mixture exponential approximation model fit,
-      prior to convolution with the PSF model. Due to a bug, this value is too small by a factor of 2ln(2) and must be
-      multiplied by that factor to get the correct value.
+    description: Effective radius (minor axis) from the multiband Gaussian mixture
+      exponential approximation model fit, prior to convolution with the PSF model.
     datatype: float
     ivoa:unit: arcsec
   - name: exponential_reff_x
-    description: Effective radius (x-axis) from the multiband Gaussian mixture exponential approximation model fit,
-      prior to convolution with the PSF model. Due to a bug, this value is too small by a factor of 2ln(2) and must be
-      multiplied by that factor to get the correct value.
+    description: Effective radius (x-axis) from the multiband Gaussian mixture
+      exponential approximation model fit, prior to convolution with the PSF model.
     datatype: float
     ivoa:unit: pixel
   - name: exponential_reff_xErr
-    description: Error on the effective radius (x-axis) from the multiband Gaussian mixture exponential approximation
-      model fit. Due to a bug, this value is too small by a factor of 2ln(2) and must be multiplied by that factor to
-      get the correct value.
+    description: Error on the effective radius (x-axis) from the multiband Gaussian
+      mixture exponential approximation model fit.
     datatype: float
     ivoa:unit: pixel
   - name: exponential_reff_y
-    description: Effective radius (y-axis) from the multiband Gaussian mixture exponential approximation model fit,
-      prior to convolution with the PSF model. Due to a bug, this value is too small by a factor of 2ln(2) and must be
-      multiplied by that factor to get the correct value.
+    description: Effective radius (y-axis) from the multiband Gaussian mixture
+      exponential approximation model fit, prior to convolution with the PSF model.
     datatype: float
     ivoa:unit: pixel
   - name: exponential_reff_yErr
-    description: Error on the effective radius (y-axis) from the multiband Gaussian mixture exponential approximation
-      model fit. Due to a bug, this value is too small by a factor of 2ln(2) and must be multiplied by that factor to
-      get the correct value.
+    description: Error on the effective radius (y-axis) from the multiband Gaussian
+      mixture exponential approximation model fit.
     datatype: float
     ivoa:unit: pixel
   - name: exponential_rho
@@ -195,8 +189,11 @@ tables:
       Gaussian mixture exponential approximation model fit.
     datatype: float
   - name: exponential_theta
-    description: Position angle of the multiband Gaussian mixture exponential approximation model fit ellipse.
+    description: Angle of the major axis of the multiband Gaussian mixture exponential
+      approximation model fit ellipse, measured from east through north, between -90 and
+      90 degrees. The position angle (east of north) is 90 degrees minus this value.
     datatype: float
+    ivoa:unit: deg
   - name: exponential_unknown_flag
     description: Flag set for failures with an unexpected or unknown cause for the
       multiband Gaussian mixture exponential approximation model.
@@ -375,8 +372,11 @@ tables:
     datatype: float
     ivoa:unit: arcsec
   - name: g_cModel_dev_theta
-    description: Position angle of the de Vaucouleurs fit ellipse. Measured on g-band.
+    description: Angle of the major axis of the de Vaucouleurs fit ellipse, measured
+      from east through north, between -90 and 90 degrees. The position angle (east of
+      north) is 90 degrees minus this value. Measured on g-band.
     datatype: float
+    ivoa:unit: deg
   - name: g_cModel_expFlux
     description: Flux from the exponential fit. Measured on g-band.
     datatype: float
@@ -396,8 +396,11 @@ tables:
     datatype: float
     ivoa:unit: arcsec
   - name: g_cModel_exp_theta
-    description: Position angle of the exponential fit ellipse. Measured on g-band.
+    description: Angle of the major axis of the exponential fit ellipse, measured from
+      east through north, between -90 and 90 degrees. The position angle (east of north)
+      is 90 degrees minus this value. Measured on g-band.
     datatype: float
+    ivoa:unit: deg
   - name: g_cModel_flag
     description: Flag set if the final CModel fit (or any previous fit) failed. Forced
       on g-band.
@@ -1146,8 +1149,11 @@ tables:
     datatype: float
     ivoa:unit: arcsec
   - name: i_cModel_dev_theta
-    description: Position angle of the de Vaucouleurs fit ellipse. Measured on i-band.
+    description: Angle of the major axis of the de Vaucouleurs fit ellipse, measured
+      from east through north, between -90 and 90 degrees. The position angle (east of
+      north) is 90 degrees minus this value. Measured on i-band.
     datatype: float
+    ivoa:unit: deg
   - name: i_cModel_expFlux
     description: Flux from the exponential fit. Measured on i-band.
     datatype: float
@@ -1167,8 +1173,11 @@ tables:
     datatype: float
     ivoa:unit: arcsec
   - name: i_cModel_exp_theta
-    description: Position angle of the exponential fit ellipse. Measured on i-band.
+    description: Angle of the major axis of the exponential fit ellipse, measured from
+      east through north, between -90 and 90 degrees. The position angle (east of north)
+      is 90 degrees minus this value. Measured on i-band.
     datatype: float
+    ivoa:unit: deg
   - name: i_cModel_flag
     description: Flag set if the final CModel fit (or any previous fit) failed. Forced
       on i-band.
@@ -1929,8 +1938,11 @@ tables:
     datatype: float
     ivoa:unit: arcsec
   - name: r_cModel_dev_theta
-    description: Position angle of the de Vaucouleurs fit ellipse. Measured on r-band.
+    description: Angle of the major axis of the de Vaucouleurs fit ellipse, measured
+      from east through north, between -90 and 90 degrees. The position angle (east of
+      north) is 90 degrees minus this value. Measured on r-band.
     datatype: float
+    ivoa:unit: deg
   - name: r_cModel_expFlux
     description: Flux from the exponential fit. Measured on r-band.
     datatype: float
@@ -1950,8 +1962,11 @@ tables:
     datatype: float
     ivoa:unit: arcsec
   - name: r_cModel_exp_theta
-    description: Position angle of the exponential fit ellipse. Measured on r-band.
+    description: Angle of the major axis of the exponential fit ellipse, measured from
+      east through north, between -90 and 90 degrees. The position angle (east of north)
+      is 90 degrees minus this value. Measured on r-band.
     datatype: float
+    ivoa:unit: deg
   - name: r_cModel_flag
     description: Flag set if the final CModel fit (or any previous fit) failed. Forced
       on r-band.
@@ -2594,39 +2609,33 @@ tables:
     ivoa:ucd: stat.covariance;pos.eq.ra;pos.eq.dec
     ivoa:unit: deg**2
   - name: sersic_reff_major
-    description: Effective radius (major axis) from the multiband Gaussian mixture Sersic approximation model fit,
-      prior to convolution with the PSF model. Due to a bug, this value is too small by a factor of 2ln(2) and must be
-      multiplied by that factor to get the correct value.
+    description: Effective radius (major axis) from the multiband Gaussian mixture
+      Sersic approximation model fit, prior to convolution with the PSF model.
     datatype: float
     ivoa:unit: arcsec
   - name: sersic_reff_minor
-    description: Effective radius (minor axis) from the multiband Gaussian mixture Sersic approximation model fit,
-      prior to convolution with the PSF model. Due to a bug, this value is too small by a factor of 2ln(2) and must be
-      multiplied by that factor to get the correct value.
+    description: Effective radius (minor axis) from the multiband Gaussian mixture
+      Sersic approximation model fit, prior to convolution with the PSF model.
     datatype: float
     ivoa:unit: arcsec
   - name: sersic_reff_x
-    description: Effective radius (x-axis) from the multiband Gaussian mixture Sersic approximation model fit,
-      prior to convolution with the PSF model. Due to a bug, this value is too small by a factor of 2ln(2) and must be
-      multiplied by that factor to get the correct value.
+    description: Effective radius (x-axis) from the multiband Gaussian mixture Sersic
+      approximation model fit, prior to convolution with the PSF model.
     datatype: float
     ivoa:unit: pixel
   - name: sersic_reff_xErr
-    description: Error on the effective radius (x-axis) from the multiband Gaussian mixture Sersic approximation model
-      fit. Due to a bug, this value is too small by a factor of 2ln(2) and must be multiplied by that factor to get the
-      correct value.
+    description: Error on the effective radius (x-axis) from the multiband Gaussian
+      mixture Sersic approximation model fit.
     datatype: float
     ivoa:unit: pixel
   - name: sersic_reff_y
-    description: Effective radius (y-axis) from the multiband Gaussian mixture Sersic approximation model fit,
-      prior to convolution with the PSF model. Due to a bug, this value is too small by a factor of 2ln(2) and must be
-      multiplied by that factor to get the correct value.
+    description: Effective radius (y-axis) from the multiband Gaussian mixture Sersic
+      approximation model fit, prior to convolution with the PSF model.
     datatype: float
     ivoa:unit: pixel
   - name: sersic_reff_yErr
-    description: Error on the effective radius (y-axis) from the multiband Gaussian mixture Sersic approximation model
-      fit. Due to a bug, this value is too small by a factor of 2ln(2) and must be multiplied by that factor to get the
-      correct value.
+    description: Error on the effective radius (y-axis) from the multiband Gaussian
+      mixture Sersic approximation model fit.
     datatype: float
     ivoa:unit: pixel
   - name: sersic_rho
@@ -2638,8 +2647,11 @@ tables:
       Gaussian mixture Sersic approximation model fit.
     datatype: float
   - name: sersic_theta
-    description: Position angle of the multiband Gaussian mixture Sersic approximation model fit ellipse.
+    description: Angle of the major axis of the multiband Gaussian mixture Sersic
+      approximation model fit ellipse, measured from east through north, between -90 and
+      90 degrees. The position angle (east of north) is 90 degrees minus this value.
     datatype: float
+    ivoa:unit: deg
   - name: sersic_unknown_flag
     description: Flag set for failures with an unexpected or unknown cause for the
       multiband Gaussian mixture Sersic approximation model.
@@ -2840,8 +2852,11 @@ tables:
     datatype: float
     ivoa:unit: arcsec
   - name: u_cModel_dev_theta
-    description: Position angle of the de Vaucouleurs fit ellipse. Measured on u-band.
+    description: Angle of the major axis of the de Vaucouleurs fit ellipse, measured
+      from east through north, between -90 and 90 degrees. The position angle (east of
+      north) is 90 degrees minus this value. Measured on u-band.
     datatype: float
+    ivoa:unit: deg
   - name: u_cModel_expFlux
     description: Flux from the exponential fit. Measured on u-band.
     datatype: float
@@ -2861,8 +2876,11 @@ tables:
     datatype: float
     ivoa:unit: arcsec
   - name: u_cModel_exp_theta
-    description: Position angle of the exponential fit ellipse. Measured on u-band.
+    description: Angle of the major axis of the exponential fit ellipse, measured from
+      east through north, between -90 and 90 degrees. The position angle (east of north)
+      is 90 degrees minus this value. Measured on u-band.
     datatype: float
+    ivoa:unit: deg
   - name: u_cModel_flag
     description: Flag set if the final CModel fit (or any previous fit) failed. Forced
       on u-band.
@@ -3607,8 +3625,11 @@ tables:
     datatype: float
     ivoa:unit: arcsec
   - name: y_cModel_dev_theta
-    description: Position angle of the de Vaucouleurs fit ellipse. Measured on y-band.
+    description: Angle of the major axis of the de Vaucouleurs fit ellipse, measured
+      from east through north, between -90 and 90 degrees. The position angle (east of
+      north) is 90 degrees minus this value. Measured on y-band.
     datatype: float
+    ivoa:unit: deg
   - name: y_cModel_expFlux
     description: Flux from the exponential fit. Measured on y-band.
     datatype: float
@@ -3628,8 +3649,11 @@ tables:
     datatype: float
     ivoa:unit: arcsec
   - name: y_cModel_exp_theta
-    description: Position angle of the exponential fit ellipse. Measured on y-band.
+    description: Angle of the major axis of the exponential fit ellipse, measured from
+      east through north, between -90 and 90 degrees. The position angle (east of north)
+      is 90 degrees minus this value. Measured on y-band.
     datatype: float
+    ivoa:unit: deg
   - name: y_cModel_flag
     description: Flag set if the final CModel fit (or any previous fit) failed. Forced
       on y-band.
@@ -4374,8 +4398,11 @@ tables:
     datatype: float
     ivoa:unit: arcsec
   - name: z_cModel_dev_theta
-    description: Position angle of the de Vaucouleurs fit ellipse. Measured on z-band.
+    description: Angle of the major axis of the de Vaucouleurs fit ellipse, measured
+      from east through north, between -90 and 90 degrees. The position angle (east of
+      north) is 90 degrees minus this value. Measured on z-band.
     datatype: float
+    ivoa:unit: deg
   - name: z_cModel_expFlux
     description: Flux from the exponential fit. Measured on z-band.
     datatype: float
@@ -4395,8 +4422,11 @@ tables:
     datatype: float
     ivoa:unit: arcsec
   - name: z_cModel_exp_theta
-    description: Position angle of the exponential fit ellipse. Measured on z-band.
+    description: Angle of the major axis of the exponential fit ellipse, measured from
+      east through north, between -90 and 90 degrees. The position angle (east of north)
+      is 90 degrees minus this value. Measured on z-band.
     datatype: float
+    ivoa:unit: deg
   - name: z_cModel_flag
     description: Flag set if the final CModel fit (or any previous fit) failed. Forced
       on z-band.
@@ -8517,7 +8547,7 @@ tables:
     ivoa:unit: deg
     tap:principal: 1
   - name: raPM
-    description: Proper motion in right ascension.
+    description: Proper motion in right ascension, including the factor cos(dec).
     datatype: double
     ivoa:ucd: pos.pm;pos.eq.ra
     ivoa:unit: mas/yr

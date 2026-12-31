@@ -5,7 +5,7 @@ description: "Prompt products tables from Data Preview 2 for testing in the
 version: 1.1.1
 resources:
   base:
-    uri: "drp_base.yaml"
+    uri: "dp2.yaml"
 tables:
 - name: DiaSource
   description: "Properties of transient-object detections on the single-epoch difference images."
