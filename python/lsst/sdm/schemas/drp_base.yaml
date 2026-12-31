@@ -8547,7 +8547,7 @@ tables:
     ivoa:unit: deg
     tap:principal: 1
   - name: raPM
-    description: Proper motion in right ascension.
+    description: Proper motion in right ascension, including the factor cos(dec).
     datatype: double
     ivoa:ucd: pos.pm;pos.eq.ra
     ivoa:unit: mas/yr
