@@ -2,6 +2,9 @@ name: Lint YAML Files
 
 on: push
 
+permissions:
+  contents: read
+
 jobs:
   call-workflow:
     uses: lsst/rubin_workflows/.github/workflows/yamllint.yaml@main

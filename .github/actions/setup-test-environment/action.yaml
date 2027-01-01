@@ -16,7 +16,7 @@ runs:
       shell: bash
 
     - name: Add script directories to PATH
-      run: |
+      run: |  # zizmor: ignore[github-env] adds directories from the checkout to PATH
         echo "$(pwd)/scripts" >> $GITHUB_PATH
         echo "$(pwd)/scripts/test" >> $GITHUB_PATH
       shell: bash

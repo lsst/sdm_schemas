@@ -2,6 +2,9 @@ name: Run Database Tests
 on:
   push:
 
+permissions:
+  contents: read
+
 jobs:
   call_test_postgresql:
     uses: ./.github/workflows/test_postgresql.yaml
